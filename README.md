@@ -211,6 +211,18 @@ throttling:
 
 ---
 
+## ⚠️ Limitations
+
+### Gmail Daily Sending Limits
+
+- **Personal Accounts (@gmail.com)**: ~500 emails / 24 hours
+- **Workspace Accounts**: ~2,000 emails / 24 hours
+- **Trial Accounts**: May have lower limits
+
+_Note: These limits are enforced by Google, not by the AutoMailer app. If you exceed the limit, Google will temporarily block sending for up to 24 hours._
+
+---
+
 ## 📋 Requirements (for developers)
 
 - Python 3.10+
