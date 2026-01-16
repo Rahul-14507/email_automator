@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .header {
+      background-color: {{ primary_color | default('#0A2540') }};
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .content {
+      padding: 32px 24px;
+    }
+    .content p {
+      margin: 0 0 16px 0;
+    }
+    .highlight {
+      background-color: #f8f9fa;
+      border-left: 4px solid {{ primary_color | default('#0A2540') }};
+      padding: 16px;
+      margin: 20px 0;
+    }
+    .certificate-info {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      margin: 20px 0;
+    }
+    .certificate-info h3 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+    }
+    .footer {
+      background-color: #f8f9fa;
+      padding: 16px 24px;
+      font-size: 12px;
+      color: #666666;
+      text-align: center;
+      border-top: 1px solid #e0e0e0;
+    }
+    .signature {
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>{{ header_title | default('Congratulations!') }}</h2>
+    </div>
+    <div class="content">
+      <p>Dear <strong>{{ name }}</strong>,</p>
+
+      <p>
+        Congratulations on your participation! We are pleased to share your
+        <strong>Certificate of Completion</strong> for the <strong>{{ course_name | default('Hack With India Hackathon') }}</strong>.
+      </p>
+
+      <div class="certificate-info">
+        <h3>Your Certificate is Attached</h3>
+        <p>Please find your personalized certificate attached to this email.</p>
+      </div>
+
+      {% if custom_message %}
+      <div class="highlight">
+        {{ custom_message }}
+      </div>
+      {% endif %}
+
+      <p>
+        Thank you for being a part of this journey. We hope to see you in future events!
+      </p>
+
+      <div class="signature">
+        <p>Best regards,<br/><strong>{{ sender_name | default('Hack With India Team') }}</strong></p>
+      </div>
+    </div>
+    <div class="footer">
+      <p>This is an automated email. Please keep your certificate safe.</p>
+      <p>&copy; {{ year }} {{ company_name | default('Hack With India') }}. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

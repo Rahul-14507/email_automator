@@ -1,0 +1,68 @@
+# Bulk Email System Configuration
+
+# Email Provider Settings
+email:
+  provider: smtp # smtp, sendgrid, ses, mailgun
+
+  smtp:
+    host: smtp.gmail.com
+    port: 587
+    use_tls: true
+    # Credentials should be in .env file:
+    # SMTP_USERNAME=your_email@gmail.com
+    # SMTP_PASSWORD=your_app_password
+
+  # Sender information
+  sender:
+    email: ${SMTP_USERNAME}
+    name: "Hack With India Team"
+
+  # Email subject (supports {{name}} placeholder)
+  subject: "Your Certificate of Completion - {{name}}"
+
+# Rate Limiting
+throttling:
+  max_emails_per_minute: 30
+  batch_size: 10
+  delay_between_batches_seconds: 5
+
+# Retry Configuration
+retry:
+  max_attempts: 3
+  delay_seconds: 5
+
+# PDF/Certificate Settings
+pdf:
+  output_dir: "./output/pdfs"
+  delete_after_send: false
+
+  # Word template settings
+  template_path: "./certificate_template.docx"
+
+  # Certificate content
+  certificate:
+    course_name: "Hack With India Hackathon"
+    given_by: "Hack With India Team"
+
+  # Branding
+  branding:
+    company_name: "Hack With India"
+    logo_path: "./assets/logo.png" # Optional
+    primary_color: "#0A2540"
+
+# Logging
+logging:
+  level: INFO
+  file: "./logs/email_sender.log"
+  max_size_mb: 10
+  backup_count: 5
+
+# Input Settings
+input:
+  supported_formats:
+    - csv
+    - xlsx
+    - json
+  required_fields:
+    - name
+    - email
